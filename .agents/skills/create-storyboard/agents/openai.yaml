@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Storyboard"
+  short_description: "Build beat breakdowns and visual storyboard prompts"
+  default_prompt: "Use $create-storyboard to create a nine-beat board for ep01."

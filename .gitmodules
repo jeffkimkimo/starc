@@ -85,3 +85,6 @@
 [submodule "src/core/management_layer/plugins/presentation"]
 	path = src/core/management_layer/plugins/presentation
 	url = git@github.com:story-apps/starc-presentation-plugin.git
+[submodule "story-tools/periodic"]
+	path = story-tools/periodic
+	url = https://github.com/jeffkimkimo/periodic.git

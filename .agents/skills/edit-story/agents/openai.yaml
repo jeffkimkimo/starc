@@ -1,0 +1,4 @@
+interface:
+  display_name: "Edit Story"
+  short_description: "Revise scenes without breaking story continuity"
+  default_prompt: "Use $edit-story to revise the selected screenplay passage while preserving canon and voice."

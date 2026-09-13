@@ -10,6 +10,13 @@ This is an independently modified beta build, not an official Story Apps release
 
 ## What is included
 
+### Integrated story tools
+
+The repository includes the Edson skill with McKee's Controlling Idea and story-device guidance,
+the continuity and storyboard skills, and a pinned submodule of
+[your Periodic fork](https://github.com/jeffkimkimo/periodic).
+See [STARC story tools](story-tools/README.md) for setup, browsing, assistant usage, and licensing.
+
 ### A real story-aware chat
 
 - Chat-style writer and Codex messages with scrolling, selection, and partial-text copying.
@@ -133,10 +140,11 @@ The app searches `STARC_CODEX_BIN`, `PATH`, `~/.local/bin/codex`, `/opt/homebrew
 
 ### 2. Make the story skills available
 
-The local build expects a workspace containing `.agents/skills`. Set it explicitly when the skills are not in `~/Documents/GitHub/AI-Storyboard`:
+The skills are bundled in this repository's `.agents/skills`. Point the Codex-enabled app at this
+STARC checkout to use them instead of a separate AI-Storyboard workspace:
 
 ```bash
-export STARC_CODEX_WORKSPACE="/absolute/path/to/AI-Storyboard"
+export STARC_CODEX_WORKSPACE="/absolute/path/to/starc"
 ```
 
 That workspace currently supplies:
