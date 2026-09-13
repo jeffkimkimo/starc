@@ -46,7 +46,6 @@ namespace {
 
 const QString kStoryAssistantSkillSettingsKey = "codex/story-assistant/skill";
 const QString kWritersRoomSettingsKey = "codex/story-assistant/writers-room-enabled";
-const QString kDefaultStoryAssistantSkill = "edit-story";
 const QString kEricEdsonStorySkill = "eric-edson-story-skill";
 
 bool isWholeScreenplayDeletionCommand(const QString& _text)
@@ -731,22 +730,16 @@ AiAssistantView::Implementation::Implementation(QWidget* _parent)
 
         generateTextPage->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
         generateTextPromptHintLabel->hide();
-        auto continuityItem = new QStandardItem("Story continuity (current)");
-        continuityItem->setData(kDefaultStoryAssistantSkill, Qt::UserRole);
-        continuityItem->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable);
-        generateTextStoryMethodModel->appendRow(continuityItem);
         auto ericEdsonItem = new QStandardItem("Eric Edson method");
         ericEdsonItem->setData(kEricEdsonStorySkill, Qt::UserRole);
         ericEdsonItem->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable);
         generateTextStoryMethodModel->appendRow(ericEdsonItem);
         generateTextStoryMethod->setModel(generateTextStoryMethodModel);
-        generateTextStoryMethod->setPopupMaxItems(2);
-        const auto savedStorySkill
-            = QSettings().value(kStoryAssistantSkillSettingsKey,
-                                kDefaultStoryAssistantSkill).toString();
-        const auto selectedStorySkillRow = savedStorySkill == kEricEdsonStorySkill ? 1 : 0;
+        generateTextStoryMethod->setPopupMaxItems(1);
+        // Migrate the former continuity selection without changing chats or story memory.
+        QSettings().setValue(kStoryAssistantSkillSettingsKey, kEricEdsonStorySkill);
         generateTextStoryMethod->setCurrentIndex(
-            generateTextStoryMethodModel->index(selectedStorySkillRow, 0));
+            generateTextStoryMethodModel->index(0, 0));
         generateTextWritersRoom->setChecked(
             QSettings().value(kWritersRoomSettingsKey, false).toBool());
         generateTextWritersRoom->setToolTip(
@@ -1188,8 +1181,7 @@ AiAssistantView::AiAssistantView(QWidget* _parent)
     connect(d->generateTextStoryMethod, &ComboBox::currentIndexChanged, this,
             [](const QModelIndex& _index) {
                 const auto skillName = _index.data(Qt::UserRole).toString();
-                if (skillName == kDefaultStoryAssistantSkill
-                    || skillName == kEricEdsonStorySkill) {
+                if (skillName == kEricEdsonStorySkill) {
                     QSettings().setValue(kStoryAssistantSkillSettingsKey, skillName);
                 }
             });
@@ -1931,8 +1923,7 @@ void AiAssistantView::updateTranslations()
     d->generateScriptButton->setText(tr("Generate"));
     d->generateTextPage->titleLabel->setText(tr("Story Assistant"));
     d->generateTextStoryMethod->setLabel(tr("Story method"));
-    d->generateTextStoryMethodModel->item(0)->setText(tr("Story continuity (current)"));
-    d->generateTextStoryMethodModel->item(1)->setText(tr("Eric Edson method"));
+    d->generateTextStoryMethodModel->item(0)->setText(tr("Eric Edson method"));
     d->generateTextWritersRoom->setText(tr("Writer's Room suggestions"));
     d->generateTextWritersRoom->setToolTip(
         tr("Offer a short story note after meaningful screenplay changes and a quiet period."));

@@ -13,7 +13,7 @@ This is an independently modified beta build, not an official Story Apps release
 ### Integrated story tools
 
 The repository includes the Edson skill with McKee's Controlling Idea and story-device guidance,
-the continuity and storyboard skills, and a pinned submodule of
+the storyboard skill, and a pinned submodule of
 [your Periodic fork](https://github.com/jeffkimkimo/periodic).
 See [STARC story tools](story-tools/README.md) for setup, browsing, assistant usage, and licensing.
 
@@ -38,14 +38,15 @@ Every assistant request receives a request-time snapshot of the current screenpl
 
 That means questions such as “What is this screenplay’s logline?” can be answered from the project instead of relying only on text pasted into chat.
 
-### Two selectable story methods
+### Your Edson story method
 
-Use the **Story method** menu at the top of the AI Assistant panel:
+The AI Assistant uses **Eric Edson method**, your evolving `eric-edson-story-skill`, for Hero Goal
+sequences, three-act tent poles, Stunning Surprises, and character-function analysis. It retains
+Robert McKee's Controlling Idea and the James Harris-inspired story-device reference.
 
-- **Story continuity (current)** uses the `edit-story` skill to protect canon, author voice, character knowledge, chronology, relationships, world rules, setups, and payoffs.
-- **Eric Edson method** uses `eric-edson-story-skill` for Hero Goal sequences, three-act tent poles, Stunning Surprises, and character-function analysis.
-
-The methods are intentionally selectable rather than silently mixed. The active method is saved locally.
+The former Story continuity option and bundled `edit-story` skill have been removed. Existing
+method preferences migrate to Edson; chat history, story memory, and app-level edit approval
+remain intact. Historical edit records retain their original method labels.
 
 ### Writer’s Room mode
 
@@ -149,7 +150,6 @@ export STARC_CODEX_WORKSPACE="/absolute/path/to/starc"
 
 That workspace currently supplies:
 
-- `.agents/skills/edit-story/SKILL.md`
 - `.agents/skills/eric-edson-story-skill/SKILL.md`
 - `.agents/skills/create-storyboard/SKILL.md` for storyboard requests
 

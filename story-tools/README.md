@@ -5,7 +5,6 @@ Periodic Table of Storytelling together.
 
 - `periodic/`: pinned submodule from https://github.com/jeffkimkimo/periodic.
 - `../.agents/skills/eric-edson-story-skill/`: Edson structure, McKee's Controlling Idea, and contextual story-device suggestions.
-- `../.agents/skills/edit-story/`: the assistant's continuity method.
 - `../.agents/skills/create-storyboard/`: the assistant's storyboard method.
 
 ## Get the table

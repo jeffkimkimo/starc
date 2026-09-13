@@ -21,7 +21,7 @@ namespace ManagementLayer {
 namespace {
 
 const QString kStoryAssistantSkillSettingsKey = "codex/story-assistant/skill";
-const QString kDefaultStoryAssistantSkill = "edit-story";
+const QString kDefaultStoryAssistantSkill = "eric-edson-story-skill";
 const QString kEricEdsonStorySkill = "eric-edson-story-skill";
 
 QString selectedStoryAssistantSkill()

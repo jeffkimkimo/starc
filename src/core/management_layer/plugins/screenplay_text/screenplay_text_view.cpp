@@ -104,7 +104,6 @@ const QString kIsDictionariesVisibleKey = kSettingsKey + "/is-dictionaries-visib
 const QString kIsComplianceCheckResultVisibleKey
     = kSettingsKey + "/is-compliance-check-result-visible";
 const QString kSidebarPanelIndexKey = kSettingsKey + "/sidebar-panel-index";
-const QString kStoryAssistantSkillSettingsKey = "codex/story-assistant/skill";
 
 QString screenplayFountainSnapshot(BusinessLayer::ScreenplayTextModel* _model)
 {
@@ -800,7 +799,7 @@ void recordAssistantEdit(BusinessLayer::ScreenplayTextModel* _model, const QStri
         { "target", _target },
         { "impactSummary", _impactSummary },
         { "continuityChecks", _continuityChecks },
-        { "storyMethod", QSettings().value(kStoryAssistantSkillSettingsKey, "edit-story").toString() },
+        { "storyMethod", QStringLiteral("eric-edson-story-skill") },
         { "before", _before },
         { "after", _after },
     });
